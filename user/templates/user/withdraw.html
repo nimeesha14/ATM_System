@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Withdraw{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow rounded-4">
+                <div class="card-body p-4">
+                    <h2 class="text-center mb-4">Withdraw Money</h2>
+
+                    {% if message %}
+                    <div class="alert {% if remaining_seconds > 0 %}alert-danger{% else %}alert-info{% endif %} text-center">
+                        {{ message }}
+
+                        {% if remaining_seconds > 0 %}
+                        <div class="mt-2 fw-bold">
+                            Try again in <span id="countdown">{{ remaining_seconds }}</span> second(s)
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
+                    {% if remaining_seconds == 0 %}
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="amount" class="form-label">Enter Withdrawal Amount</label>
+                            <input
+                                    type="number"
+                                    name="amount"
+                                    id="amount"
+                                    class="form-control"
+                                    placeholder="Enter amount"
+                                    required
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="pin" class="form-label">Enter PIN</label>
+                            <input
+                                    type="password"
+                                    name="pin"
+                                    id="pin"
+                                    class="form-control"
+                                    placeholder="Enter your PIN"
+                                    maxlength="4"
+                                    required
+                            >
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger">Withdraw</button>
+                            <a href="{% url 'user:menu' %}" class="btn btn-outline-secondary">Back to Menu</a>
+                        </div>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if remaining_seconds > 0 %}
+<script>
+    let seconds = {{ remaining_seconds }};
+    const countdownEl = document.getElementById("countdown");
+
+    const timer = setInterval(function () {
+        seconds--;
+
+        if (countdownEl) {
+            countdownEl.textContent = seconds;
+        }
+
+        if (seconds <= 0) {
+            clearInterval(timer);
+            window.location.reload();
+        }
+    }, 1000);
+</script>
+{% endif %}
+{% endblock %}

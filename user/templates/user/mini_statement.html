@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Mini Statement{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow rounded-4">
+            <div class="card-body p-4">
+                <h2 class="text-center mb-4">Mini Statement</h2>
+
+                {% if transactions %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="table-dark">
+                        <tr>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Date &amp; Time</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for transaction in transactions %}
+                        <tr>
+                            <td>
+                                {% if transaction.transaction_type == "deposit" %}
+                                Deposited
+                                {% else %}
+                                Withdrawn
+                                {% endif %}
+                            </td>
+                            <td>₹{{ transaction.amount }}</td>
+                            <td>{{ transaction.created_at }}</td>
+                        </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-warning text-center">
+                    No transactions found.
+                </div>
+                {% endif %}
+
+                <div class="text-center">
+                    <a href="{% url 'user:menu' %}" class="btn btn-primary">Back to Menu</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

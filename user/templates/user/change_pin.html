@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Change PIN{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow rounded-4">
+            <div class="card-body p-4">
+                <h2 class="text-center mb-4">Change PIN</h2>
+
+                {% if message %}
+                <div class="alert alert-info text-center">
+                    {{ message }}
+                </div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="current_pin" class="form-label">Current PIN</label>
+                        <input
+                                type="password"
+                                name="current_pin"
+                                id="current_pin"
+                                class="form-control"
+                                maxlength="4"
+                                required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="new_pin" class="form-label">New PIN</label>
+                        <input
+                                type="password"
+                                name="new_pin"
+                                id="new_pin"
+                                class="form-control"
+                                maxlength="4"
+                                required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="confirm_pin" class="form-label">Confirm New PIN</label>
+                        <input
+                                type="password"
+                                name="confirm_pin"
+                                id="confirm_pin"
+                                class="form-control"
+                                maxlength="4"
+                                required
+                        >
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Change PIN</button>
+                        <a href="{% url 'user:menu' %}" class="btn btn-outline-secondary">Back to Menu</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

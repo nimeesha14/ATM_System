@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Deposit Money{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow rounded-4">
+            <div class="card-body p-4">
+                <h2 class="text-center mb-4">Deposit Money</h2>
+
+                {% if message %}
+                <div class="alert alert-info text-center">
+                    {{ message }}
+                </div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="amount" class="form-label">Enter Deposit Amount</label>
+                        <input
+                                type="number"
+                                step="0.01"
+                                name="amount"
+                                id="amount"
+                                class="form-control"
+                                placeholder="Enter amount"
+                                required
+                        >
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">Deposit</button>
+                        <a href="{% url 'user:menu' %}" class="btn btn-outline-secondary">Back to Menu</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
